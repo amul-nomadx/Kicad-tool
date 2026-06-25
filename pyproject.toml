@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kicad-part-importer"
+version = "0.1.0"
+description = "Drag-and-drop importer for KiCad part libraries (symbol + footprint + 3D model)"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Amul" }]
+keywords = ["kicad", "eda", "symbol", "footprint", "library"]
+
+dependencies = []
+
+[project.optional-dependencies]
+# Native drag-and-drop in the GUI. The GUI still works (via a file picker)
+# without it, so it is optional.
+dnd = ["tkinterdnd2>=0.3.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+kicad-import = "kicad_part_importer.cli:main"
+
+[project.gui-scripts]
+kicad-import-gui = "kicad_part_importer.gui:run_gui"
+
+[tool.setuptools]
+packages = ["kicad_part_importer"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
